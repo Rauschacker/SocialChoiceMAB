@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Social Choice Bandit Simulator</title>
+    <!-- stlite Stylesheet -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@stlite/mountable@0.73.1/build/stlite.css"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- stlite Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@stlite/mountable@0.73.1/build/stlite.js"></script>
+    <script>
+      stlite.mount(
+        {
+          // Hier alle benötigten Python-Pakete eintragen (werden via Pyodide geladen)
+          requirements: ["numpy", "plotly"],
+          // Startdatei deiner App
+          entrypoint: "app.py",
+          // Verknüpft die lokale app.py aus deinem GitHub-Repo
+          files: {
+            "app.py": {
+              url: "./app.py",
+            },
+          },
+        },
+        document.getElementById("root")
+      );
+    </script>
+  </body>
+</html>
